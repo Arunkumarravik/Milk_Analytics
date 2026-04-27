@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milk Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="background-layer"></div>
+    <main class="app-shell">
+      <section class="dashboard-shell">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Milk Bill Analytics</p>
+            <h1>Dashboard</h1>
+            <p class="subtitle">Track monthly spend, litres, rate, and revenue with view-level results from your backend.</p>
+          </div>
+          <div class="header-actions">
+            <button id="backBtn" class="ghost-btn">Back to Bill Processing</button>
+            <button id="refreshBtn" class="secondary-btn">Refresh</button>
+          </div>
+        </header>
+
+        <section class="card filters-card">
+          <div class="field">
+            <label for="viewName">View Name</label>
+            <select id="viewName">
+              <option value="monthly_milk_analytics">monthly_milk_analytics</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="requestText">User Request</label>
+            <input id="requestText" type="text" placeholder="Example: show 202603 or highest revenue month" />
+          </div>
+
+          <div class="field actions">
+            <button id="applyBtn" class="primary-btn">Apply Request</button>
+            <button id="loadBackendBtn" class="secondary-btn">Load From Backend</button>
+          </div>
+        </section>
+
+        <p id="statusMessage" class="status-message"></p>
+
+        <section class="kpi-grid">
+          <article class="card kpi-card">
+            <h2>Total Amount</h2>
+            <p id="kpiTotalAmount" class="kpi-value">0</p>
+          </article>
+          <article class="card kpi-card">
+            <h2>Total Litres</h2>
+            <p id="kpiTotalLitres" class="kpi-value">0</p>
+          </article>
+          <article class="card kpi-card">
+            <h2>Total Revenue</h2>
+            <p id="kpiTotalRevenue" class="kpi-value">0</p>
+          </article>
+          <article class="card kpi-card">
+            <h2>Average Rate</h2>
+            <p id="kpiAverageRate" class="kpi-value">0</p>
+          </article>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-header">
+            <h2>Monthly Output</h2>
+            <button id="downloadBtn" class="secondary-btn">Download CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table id="dashboardTable">
+              <thead>
+                <tr>
+                  <th>Year_Month</th>
+                  <th>Total_Amount</th>
+                  <th>Total_Litres</th>
+                  <th>Total_Spend</th>
+                  <th>Average_Rate</th>
+                  <th>Spend_For_a_litre_For_Month</th>
+                  <th>Total_Revenue</th>
+                  <th>Cows_Milk_Litre</th>
+                  <th>Buffalo_Milk_Litre</th>
+                  <th>Cows_Milk_Revenue</th>
+                  <th>Buffalo_Milk_Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
