@@ -18,7 +18,7 @@
           <div>
             <p class="eyebrow">Milk Bill Analytics</p>
             <h1>Dashboard</h1>
-            <p class="subtitle">Track monthly spend, litres, rate, and revenue with view-level results from your backend.</p>
+            <p class="subtitle">View all-period revenue summary and run separate date-range transaction analysis.</p>
           </div>
           <div class="header-actions">
             <button id="backBtn" class="ghost-btn">Back to Bill Processing</button>
@@ -26,22 +26,66 @@
           </div>
         </header>
 
+        <section class="module-block">
+          <div class="module-header">
+            <h2>All Period Revenue Summary</h2>
+            <button id="loadOverallBtn" class="secondary-btn">Reload Summary</button>
+          </div>
+          <p id="overallStatusMessage" class="status-message"></p>
+
+          <section class="kpi-grid">
+            <article class="card kpi-card">
+              <h2>Total Amount</h2>
+              <p id="overallKpiTotalAmount" class="kpi-value">0</p>
+            </article>
+            <article class="card kpi-card">
+              <h2>Total Litres</h2>
+              <p id="overallKpiTotalLitres" class="kpi-value">0</p>
+            </article>
+            <article class="card kpi-card">
+              <h2>Total Revenue</h2>
+              <p id="overallKpiTotalRevenue" class="kpi-value">0</p>
+            </article>
+            <article class="card kpi-card">
+              <h2>Average Rate</h2>
+              <p id="overallKpiAverageRate" class="kpi-value">0</p>
+            </article>
+          </section>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year_Month</th>
+                  <th>Total_Amount</th>
+                  <th>Total_Litres</th>
+                  <th>Total_Revenue</th>
+                  <th>Average_Rate</th>
+                </tr>
+              </thead>
+              <tbody id="overallTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="module-block">
+          <div class="module-header">
+            <h2>Date Range Transactions</h2>
+          </div>
+
         <section class="card filters-card">
           <div class="field">
-            <label for="viewName">View Name</label>
-            <select id="viewName">
-              <option value="monthly_milk_analytics">monthly_milk_analytics</option>
-            </select>
+            <label for="startDate">Start Date</label>
+            <input id="startDate" type="date" />
           </div>
 
           <div class="field">
-            <label for="requestText">User Request</label>
-            <input id="requestText" type="text" placeholder="Example: show 202603 or highest revenue month" />
+            <label for="endDate">End Date</label>
+            <input id="endDate" type="date" />
           </div>
 
           <div class="field actions">
-            <button id="applyBtn" class="primary-btn">Apply Request</button>
-            <button id="loadBackendBtn" class="secondary-btn">Load From Backend</button>
+            <button id="applyBtn" class="primary-btn">Apply Date Filter</button>
           </div>
         </section>
 
@@ -66,36 +110,41 @@
           </article>
         </section>
 
+        <section class="card chart-card">
+          <div class="table-header">
+            <h2>Date vs Amount (Shift)</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="amountShiftChart"></canvas>
+          </div>
+        </section>
+
         <section class="card table-card">
           <div class="table-header">
-            <h2>Monthly Output</h2>
+            <h2>Transaction Rows</h2>
             <button id="downloadBtn" class="secondary-btn">Download CSV</button>
           </div>
           <div class="table-wrap">
             <table id="dashboardTable">
               <thead>
                 <tr>
-                  <th>Year_Month</th>
-                  <th>Total_Amount</th>
-                  <th>Total_Litres</th>
-                  <th>Total_Spend</th>
-                  <th>Average_Rate</th>
-                  <th>Spend_For_a_litre_For_Month</th>
-                  <th>Total_Revenue</th>
-                  <th>Cows_Milk_Litre</th>
-                  <th>Buffalo_Milk_Litre</th>
-                  <th>Cows_Milk_Revenue</th>
-                  <th>Buffalo_Milk_Revenue</th>
+                  <th>Date</th>
+                  <th>Shift</th>
+                  <th>Amount</th>
+                  <th>Litre</th>
+                  <th>Rate</th>
                 </tr>
               </thead>
               <tbody id="tableBody"></tbody>
             </table>
           </div>
         </section>
+        </section>
       </section>
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>
