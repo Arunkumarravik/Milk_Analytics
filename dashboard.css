@@ -45,6 +45,23 @@ body {
   gap: 22px;
 }
 
+.module-block {
+  display: grid;
+  gap: 14px;
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.module-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
 .dashboard-header {
   display: flex;
   justify-content: space-between;
@@ -126,7 +143,7 @@ h1 {
 
 .filters-card {
   display: grid;
-  grid-template-columns: 1.1fr 2fr auto;
+  grid-template-columns: 1fr 1fr auto;
   gap: 14px;
   align-items: end;
 }
@@ -157,9 +174,27 @@ input::placeholder {
 }
 
 .actions {
-  grid-auto-flow: column;
+  grid-auto-flow: row;
   align-items: center;
   justify-content: end;
+}
+
+.chart-card {
+  display: grid;
+  gap: 14px;
+}
+
+.chart-wrap {
+  height: 340px;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.12);
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .status-message {
@@ -219,7 +254,7 @@ input::placeholder {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 1120px;
+  min-width: 640px;
   background: rgba(15, 23, 42, 0.8);
 }
 
@@ -256,7 +291,6 @@ tbody td {
   }
 
   .actions {
-    grid-auto-flow: row;
     justify-content: stretch;
   }
 
@@ -287,5 +321,10 @@ tbody td {
 
   .kpi-grid {
     grid-template-columns: 1fr;
+  }
+
+  .module-header {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
